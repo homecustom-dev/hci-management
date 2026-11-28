@@ -95,11 +95,13 @@ const passwordForm = ref({
   password_confirmation: "",
 });
 
-const selectedEmployee = computed(() =>
-  employees.value.find(
-    employee => employee.id === form.value.employee_id
-  ) || null
-);
+const selectedEmployee = computed(() => {
+  return (
+    employees.value.find(
+      employee => Number(employee.id) === Number(form.value.employee_id)
+    ) || null
+  );
+});
 
 const activeCount = computed(() =>
   users.value.filter(user => user.is_active).length
